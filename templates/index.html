@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StrokeSphere - Predict Your Risk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta8SiIT/CDsclQSIoNsyLxP+uJLQWkFfXpRw0c6pLhT4Xg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        /* Universal Styles & Reset */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #3498db; /* A vibrant blue for actions */
+            --primary-dark: #2980b9; /* Darker primary for hover */
+            --secondary-color: #2c3e50; /* Darker blue for text/backgrounds */
+            --accent-color: #2ecc71; /* Green for success/highlights */
+            --text-color: #333;
+            --light-gray: #f4f4f4;
+            --medium-gray: #ecf0f1;
+            --dark-gray: #7f8c8d;
+            --white: #ffffff;
+            --box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-gray);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Ensure footer stays at bottom */
+            scroll-behavior: smooth; /* Smooth scrolling for anchor links */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Lato', sans-serif;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.8em;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: -15px;
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- Header Styling --- */
+        .main-header {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 1.8em;
+            margin: 0; /* Override default h1 margin */
+        }
+
+        .logo a {
+            color: var(--white);
+            transition: color 0.3s ease;
+        }
+
+        .logo a:hover {
+            color: var(--primary-color);
+        }
+
+        .main-nav ul {
+            display: flex;
+        }
+
+        .main-nav li {
+            margin-left: 35px;
+        }
+
+        .main-nav a {
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.1em;
+            padding: 5px 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-color);
+            left: 0;
+            bottom: -8px;
+            transition: width 0.3s ease;
+        }
+
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            width: 100%;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section Styling --- */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1530211832049-74892c902b66?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover; /* Placeholder image - replace with relevant health image */
+            color: var(--white);
+            text-align: center;
+            padding: 120px 0;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh; /* Make hero section taller */
+        }
+
+        .hero-section h2 {
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 3.8em;
+            margin-bottom: 25px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.2;
+        }
+
+        .hero-section h2::after {
+            background-color: var(--accent-color); /* Different color for hero underline */
+            bottom: -25px;
+        }
+
+        .hero-section p {
+            font-size: 1.4em;
+            margin-bottom: 50px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        /* --- Button Styling --- */
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            border-radius: var(--border-radius);
+            font-weight: 700;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .primary-btn {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .primary-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .secondary-btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-size: 1.1em;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .secondary-btn:hover {
+            background-color: #27ae60; /* Slightly darker accent */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* --- Sections Styling --- */
+        .how-it-works, .why-choose-us, .testimonials, .call-to-action {
+            background-color: var(--white);
+            text-align: center;
+        }
+
+        .how-it-works {
+            background-color: var(--medium-gray);
+        }
+
+        .how-it-works .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .how-it-works .step-item {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .how-it-works .step-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .how-it-works .step-item .icon {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .how-it-works .step-item h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .how-it-works .step-item p {
+            font-size: 1em;
+            color: var(--dark-gray);
+            margin-bottom: 0;
+        }
+
+        /* Why Choose Us / Features Section */
+        .why-choose-us .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .why-choose-us .feature-item {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: left;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            border-bottom: 5px solid transparent; /* For subtle hover effect */
+        }
+
+        .why-choose-us .feature-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .why-choose-us .feature-item .icon {
+            font-size: 2.5em;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .why-choose-us .feature-item h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .why-choose-us .feature-item p {
+            font-size: 0.95em;
+            color: var(--dark-gray);
+            margin-bottom: 0;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--medium-gray);
+            padding-bottom: 100px;
+        }
+
+        .testimonials .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonials .testimonial-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            text-align: left;
+            font-style: italic;
+            position: relative;
+            min-height: 180px; /* Ensure cards have similar height */
+        }
+
+        .testimonials .testimonial-card::before {
+            content: "\f10d"; /* Font Awesome quote-left icon */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2.5em;
+            color: var(--primary-color);
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .testimonials .testimonial-card p {
+            font-size: 1.05em;
+            color: var(--text-color);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonials .testimonial-card .author {
+            font-style: normal;
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 0.95em;
+        }
+
+        /* Call to Action Section */
+        .call-to-action {
+            background: var(--primary-color); /* Use primary color for strong CTA */
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .call-to-action h2 {
+            color: var(--white);
+            font-size: 2.5em;
+        }
+
+        .call-to-action h2::after {
+            background-color: var(--accent-color);
+        }
+
+        .call-to-action p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            opacity: 0.9;
+        }
+
+        /* --- Footer Styling --- */
+        .main-footer {
+            background-color: var(--secondary-color);
+            color: var(--dark-gray);
+            padding: 30px 0;
+            font-size: 0.9em;
+            text-align: center; /* Center footer content */
+        }
+
+        .main-footer .container {
+            display: flex;
+            flex-direction: column; /* Stack items vertically */
+            align-items: center;
+        }
+
+        .footer-nav ul {
+            display: flex;
+            margin-top: 15px; /* Space between copyright and links */
+        }
+
+        .footer-nav li {
+            margin: 0 15px;
+        }
+
+        .footer-nav a {
+            color: var(--dark-gray);
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .main-header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .main-nav ul {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .main-nav li {
+                margin: 0 10px 10px;
+            }
+
+            h2 {
+                font-size: 2.2em;
+            }
+
+            .hero-section {
+                padding: 80px 0;
+                min-height: 60vh;
+            }
+
+            .hero-section h2 {
+                font-size: 2.8em;
+            }
+
+            .hero-section p {
+                font-size: 1.1em;
+            }
+
+            .btn {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+
+            .how-it-works .steps-grid,
+            .why-choose-us .features-grid,
+            .testimonials .testimonial-grid {
+                grid-template-columns: 1fr; /* Stack columns */
+            }
+
+            .how-it-works .step-item,
+            .why-choose-us .feature-item,
+            .testimonials .testimonial-card {
+                margin-bottom: 20px; /* Add space between stacked cards */
+            }
+        }
+
+        @media (max-width: 480px) {
+            h2 {
+                font-size: 1.8em;
+                margin-bottom: 40px;
+            }
+
+            .hero-section h2 {
+                font-size: 2em;
+            }
+            .hero-section p {
+                font-size: 0.95em;
+            }
+
+            .main-nav li {
+                margin: 0 5px 10px;
+            }
+
+            .main-footer .container {
+                padding: 0 15px;
+            }
+
+            .footer-nav ul {
+                flex-direction: column;
+                margin-top: 10px;
+            }
+
+            .footer-nav li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo"><a href="#">StrokeSphere</a></h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="/predict">Get Prediction</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/methodology">Methodology</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="container">
+                <h2>Empowering You with Stroke Risk Insights</h2>
+                <p>Our machine learning-powered tool helps you understand your individual stroke risk based on key health factors. Take proactive steps towards a healthier future.</p>
+                <a href="#prediction" class="btn primary-btn">Get Your Personalized Risk Assessment</a>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <h2>How StrokeSphere Works</h2>
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="icon"><i class="fas fa-clipboard-list"></i></div>
+                        <h3>1. Enter Your Data</h3>
+                        <p>Securely input relevant health metrics and lifestyle information into our easy-to-use form.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="icon"><i class="fas fa-brain"></i></div>
+                        <h3>2. AI-Powered Analysis</h3>
+                        <p>Our advanced machine learning model processes your data to identify potential risk factors.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>3. Get Your Prediction</h3>
+                        <p>Receive a personalized stroke risk assessment with clear, understandable insights and recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-choose-us" class="why-choose-us">
+            <div class="container">
+                <h2>Why Choose StrokeSphere?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Data Privacy & Security</h3>
+                        <p>Your health data is encrypted and handled with the utmost confidentiality and security.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-robot"></i></div>
+                        <h3>Advanced ML Algorithms</h3>
+                        <p>Leveraging cutting-edge machine learning for more accurate and reliable risk predictions.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h3>Empowering Insights</h3>
+                        <p>Beyond just a number, we provide actionable advice to help you manage your health.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-desktop"></i></div>
+                        <h3>User-Friendly Interface</h3>
+                        <p>Designed for simplicity and ease of use, accessible on any device.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-stethoscope"></i></div>
+                        <h3>Clinically Informed</h3>
+                        <p>Developed with insights from medical professionals to ensure relevance and accuracy.</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3>Educational Resources</h3>
+                        <p>Access valuable information about stroke prevention and management.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+            <div class="container">
+                <h2>What People Are Saying</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p>"StrokeSphere gave me a clear picture of my risk factors. The insights provided were incredibly helpful in making lifestyle changes."</p>
+                        <div class="author">- Jane Doe, Health Enthusiast</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Easy to use and highly informative. This tool is a great first step for anyone looking to understand their stroke risk better."</p>
+                        <div class="author">- John Smith, Concerned Citizen</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"I appreciate the data-driven approach and the focus on privacy. A truly valuable resource for preventive health."</p>
+                        <div class="author">- Sarah Lee, Preventive Care Advocate</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="call-to-action">
+            <div class="container">
+                <h2>Ready to Understand Your Risk?</h2>
+                <p>Take the first step towards a healthier future. Get your personalized stroke risk assessment today.</p>
+                <a href="#prediction" class="btn secondary-btn">Get Your Prediction Now</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 StrokeSphere. All rights reserved.</p>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>>

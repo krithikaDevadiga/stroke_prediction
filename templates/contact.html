@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StrokeSphere - Contact Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta8SiIT/CDsclQSIoNsyLxP+uJLQWkFfXpRw0c6pLhT4Xg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* Basic Reset & Variables */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-color: #3498db; /* Blue */
+            --secondary-color: #2c3e50; /* Dark Blue */
+            --accent-color: #2ecc71; /* Green */
+            --text-color: #333;
+            --light-bg: #f8f8f8;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        a { text-decoration: none; color: var(--primary-color); }
+        ul { list-style: none; }
+        h1, h2, h3 { font-family: 'Lato', sans-serif; color: var(--secondary-color); margin-bottom: 15px; }
+        p { margin-bottom: 10px; }
+        section { padding: 60px 0; text-align: center; }
+
+        /* Header */
+        .main-header {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.8em; margin: 0; }
+        .logo a { color: var(--white); }
+        .main-nav ul { display: flex; }
+        .main-nav li { margin-left: 25px; }
+        .main-nav a {
+            color: var(--white);
+            font-weight: 600;
+            padding: 5px 0;
+            position: relative;
+        }
+        .main-nav a.active::after,
+        .main-nav a:hover::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+            left: 0;
+            bottom: -5px;
+        }
+        .main-nav a.active,
+        .main-nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .page-hero h2 { color: var(--white); font-size: 2.8em; margin-bottom: 10px; }
+        .page-hero p { font-size: 1.1em; opacity: 0.9; }
+
+        /* Content Section */
+        .content-section {
+            padding: 60px 0;
+            text-align: center; /* Center form for simplicity */
+        }
+        .content-section h3 { margin-bottom: 30px; font-size: 2.2em; }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            max-width: 600px;
+            margin: 0 auto 40px auto; /* Space below form */
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        .form-group input[type="text"],
+        .form-group input[type="email"],
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1em;
+        }
+        .form-group textarea {
+            resize: vertical; /* Allow vertical resizing */
+        }
+
+        .contact-info {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .contact-info p { margin-bottom: 10px; display: flex; align-items: center; }
+        .contact-info .fas, .contact-info .fab { margin-right: 10px; color: var(--primary-color); font-size: 1.2em; }
+        .contact-info h3 { margin-bottom: 20px; text-align: center; font-size: 1.8em; }
+
+        .social-links {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            font-size: 1.8em;
+            color: var(--secondary-color);
+            transition: color 0.3s ease;
+        }
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        .primary-btn { background-color: var(--primary-color); color: var(--white); }
+        .primary-btn:hover { background-color: #2980b9; }
+
+        /* Footer */
+        .main-footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 20px 0;
+            font-size: 0.9em;
+            text-align: center;
+            margin-top: auto; /* Pushes footer to bottom */
+        }
+        .main-footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .footer-nav ul { display: flex; margin-top: 10px; }
+        .footer-nav li { margin: 0 10px; }
+        .footer-nav a { color: var(--white); }
+        .footer-nav a:hover { color: var(--primary-color); }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .main-header .container { flex-direction: column; text-align: center; }
+            .main-nav ul { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+            .main-nav li { margin: 0 10px 10px; }
+            .page-hero h2 { font-size: 2.2em; }
+            .contact-form, .contact-info { max-width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo"><a href="index.html">StrokeSphere</a></h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="/predict.html">Get Prediction</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/methodology">Methodology</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h2>Get in Touch with StrokeSphere</h2>
+                <p>We're here to help! Reach out to us with any questions, feedback, or inquiries.</p>
+            </div>
+        </section>
+
+        <section class="content-section form-section">
+            <div class="container">
+                <h3>Send Us a Message</h3>
+                <form class="contact-form" action="#" method="POST"> <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email:</label>
+                        <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" placeholder="Question about prediction">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message:</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Type your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn primary-btn">Send Message</button>
+                </form>
+
+                <div class="contact-info">
+                    <h3>Other Ways to Reach Us</h3>
+                    <p><i class="fas fa-envelope"></i> Email: <a href="mailto:support@strokesphere.com">support@strokesphere.com</a></p>
+                    <p><i class="fas fa-phone"></i> Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Address: 123 Health Lane, Bengaluru, Karnataka, India</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 StrokeSphere. All rights reserved.</p>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

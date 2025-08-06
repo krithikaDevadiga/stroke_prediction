@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StrokeSphere - About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta8SiIT/CDsclQSIoNsyLxP+uJLQWkFfXpRw0c6pLhT4Xg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* Basic Reset & Variables (repeated) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-color: #3498db; /* Blue */
+            --secondary-color: #2c3e50; /* Dark Blue */
+            --accent-color: #2ecc71; /* Green */
+            --text-color: #333;
+            --light-bg: #f8f8f8;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        a { text-decoration: none; color: var(--primary-color); }
+        ul { list-style: none; }
+        h1, h2, h3 { font-family: 'Lato', sans-serif; color: var(--secondary-color); margin-bottom: 15px; }
+        p { margin-bottom: 10px; }
+        section { padding: 60px 0; text-align: center; }
+
+        /* Header (repeated) */
+        .main-header {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.8em; margin: 0; }
+        .logo a { color: var(--white); }
+        .main-nav ul { display: flex; }
+        .main-nav li { margin-left: 25px; }
+        .main-nav a {
+            color: var(--white);
+            font-weight: 600;
+            padding: 5px 0;
+            position: relative;
+        }
+        .main-nav a.active::after,
+        .main-nav a:hover::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+            left: 0;
+            bottom: -5px;
+        }
+        .main-nav a.active,
+        .main-nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Page Hero (repeated) */
+        .page-hero {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .page-hero h2 { color: var(--white); font-size: 2.8em; margin-bottom: 10px; }
+        .page-hero p { font-size: 1.1em; opacity: 0.9; }
+
+        /* Content Section */
+        .content-section {
+            padding: 60px 0;
+            text-align: left; /* Align text for content */
+        }
+        .content-section h3 { text-align: center; margin-bottom: 30px; font-size: 2.2em; }
+        .content-section p { max-width: 900px; margin: 0 auto 20px auto; } /* Center long paragraphs */
+
+        /* Buttons (repeated) */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        .primary-btn { background-color: var(--primary-color); color: var(--white); }
+        .primary-btn:hover { background-color: #2980b9; }
+        .secondary-btn { background-color: var(--accent-color); color: var(--white); }
+        .secondary-btn:hover { background-color: #27ae60; }
+
+        /* Footer (repeated) */
+        .main-footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 20px 0;
+            font-size: 0.9em;
+            text-align: center;
+            margin-top: auto;
+        }
+        .main-footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .footer-nav ul { display: flex; margin-top: 10px; }
+        .footer-nav li { margin: 0 10px; }
+        .footer-nav a { color: var(--white); }
+        .footer-nav a:hover { color: var(--primary-color); }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .main-header .container { flex-direction: column; text-align: center; }
+            .main-nav ul { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+            .main-nav li { margin: 0 10px 10px; }
+            .page-hero h2 { font-size: 2.2em; }
+            .content-section h3 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo"><a href="index.html">StrokeSphere</a></h1>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="/predict.html">Get Prediction</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/methodology">Methodology</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h2>About StrokeSphere</h2>
+                <p>Our mission is to empower individuals with knowledge for better health outcomes.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h3>Our Vision</h3>
+                <p>At StrokeSphere, we envision a future where individuals are empowered with accessible, data-driven insights into their health, enabling proactive decisions and early intervention. We strive to be a leading tool in preventive health, specifically for stroke risk assessment.</p>
+
+                <h3>Who We Are</h3>
+                <p>We are a dedicated team of **[e.g., data scientists, healthcare professionals, machine learning engineers, and designers]** united by a passion for leveraging technology to improve public health. Our diverse expertise allows us to build a tool that is not only scientifically sound but also intuitive and user-friendly.</p>
+
+                <h3>The Technology Behind It</h3>
+                <p>StrokeSphere is powered by a state-of-the-art machine learning model trained on a vast and anonymized dataset of health information. This advanced AI analyzes various physiological and lifestyle factors to provide a personalized stroke risk assessment. We continuously research and integrate the latest advancements in AI and medical science to refine our predictions.</p>
+                
+                <h3>Our Commitment</h3>
+                <p>We are deeply committed to:</p>
+                <ul>
+                    <li>**Accuracy & Reliability:** Striving for the highest possible accuracy in our predictions, backed by robust scientific methods.</li>
+                    <li>**Data Privacy & Security:** Protecting your personal health information with stringent security measures and adhering to privacy best practices.</li>
+                    <li>**Transparency:** Explaining our methodology and the limitations of our AI model clearly and openly.</li>
+                    <li>**Empowerment:** Providing you with understandable insights that can facilitate informed discussions with your healthcare providers.</li>
+                </ul>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="prediction.html" class="btn primary-btn">Start Your Assessment</a>
+                    <a href="contact.html" class="btn secondary-btn">Contact Our Team</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 StrokeSphere. All rights reserved.</p>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>

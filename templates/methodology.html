@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StrokeSphere - Our Methodology</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta8SiIT/CDsclQSIoNsyLxP+uJLQWkFfXpRw0c6pLhT4Xg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* Basic Reset & Variables */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-color: #3498db; /* Blue */
+            --secondary-color: #2c3e50; /* Dark Blue */
+            --accent-color: #2ecc71; /* Green */
+            --text-color: #333;
+            --light-bg: #f8f8f8;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        a { text-decoration: none; color: var(--primary-color); }
+        ul { list-style: none; }
+        h1, h2, h3 { font-family: 'Lato', sans-serif; color: var(--secondary-color); margin-bottom: 15px; }
+        p { margin-bottom: 10px; }
+        section { padding: 60px 0; text-align: center; }
+
+        /* Header (repeated for all pages) */
+        .main-header {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .logo { font-size: 1.8em; margin: 0; }
+        .logo a { color: var(--white); }
+        .main-nav ul { display: flex; }
+        .main-nav li { margin-left: 25px; }
+        .main-nav a {
+            color: var(--white);
+            font-weight: 600;
+            padding: 5px 0;
+            position: relative;
+        }
+        .main-nav a.active::after,
+        .main-nav a:hover::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-color);
+            left: 0;
+            bottom: -5px;
+        }
+        .main-nav a.active,
+        .main-nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Page Hero */
+        .page-hero {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .page-hero h2 { color: var(--white); font-size: 2.8em; margin-bottom: 10px; }
+        .page-hero p { font-size: 1.1em; opacity: 0.9; }
+
+        /* Content Section */
+        .content-section {
+            padding: 60px 0;
+            text-align: left; /* Align text for content */
+        }
+        .content-section h3 { text-align: center; margin-bottom: 30px; font-size: 2.2em; }
+        .content-section p { max-width: 900px; margin: 0 auto 20px auto; } /* Center long paragraphs */
+        .content-section ul {
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+            list-style: disc; /* Use bullets for lists */
+            padding-left: 30px;
+        }
+        .content-section ul li { margin-bottom: 10px; }
+
+        .disclaimer-box {
+            background-color: #ffe0b2; /* Light orange for warnings */
+            border: 1px solid #ffcc80;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            color: #e65100;
+            text-align: left;
+            font-size: 0.95em;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .disclaimer-box .fas { margin-right: 8px; color: #f57c00; }
+
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        .primary-btn { background-color: var(--primary-color); color: var(--white); }
+        .primary-btn:hover { background-color: #2980b9; }
+        .secondary-btn { background-color: var(--accent-color); color: var(--white); }
+        .secondary-btn:hover { background-color: #27ae60; }
+
+        /* Footer (repeated for all pages) */
+        .main-footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 20px 0;
+            font-size: 0.9em;
+            text-align: center;
+            margin-top: auto;
+        }
+        .main-footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .footer-nav ul { display: flex; margin-top: 10px; }
+        .footer-nav li { margin: 0 10px; }
+        .footer-nav a { color: var(--white); }
+        .footer-nav a:hover { color: var(--primary-color); }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .main-header .container { flex-direction: column; text-align: center; }
+            .main-nav ul { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+            .main-nav li { margin: 0 10px 10px; }
+            .page-hero h2 { font-size: 2.2em; }
+            .content-section h3 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo"><a href="index.html">StrokeSphere</a></h1>
+            <nav class="main-nav">
+                 <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="/predict.html">Get Prediction</a></li>
+                    <li><a href="/about">About Us</a></li>
+                    <li><a href="/contact">Contact</a></li>
+                    <li><a href="/methodology">Methodology</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <h2>Our Methodology: How We Predict Stroke Risk</h2>
+                <p>A transparent look into the science and technology powering StrokeSphere.</p>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h3>Understanding Our Approach</h3>
+                <p>At StrokeSphere, our primary goal is to provide a data-driven estimation of stroke risk. This is achieved through a sophisticated machine learning model designed to analyze various health and lifestyle factors.</p>
+
+                <h3>The Machine Learning Model</h3>
+                <p>Our core prediction engine utilizes a **[Specify your ML model type, e.g., Gradient Boosting Classifier, Random Forest, Logistic Regression]**. This model was selected for its proven accuracy in classification tasks and its ability to handle diverse datasets with complex interactions between features.</p>
+                <ul>
+                    <li>**Model Type:** [e.g., Gradient Boosting Classifier, Random Forest, Logistic Regression, XGBoost, Support Vector Machine, etc.] - **IMPORTANT: Replace this with your actual model.**</li>
+                    <li>**Key Features Considered:** Age, Gender, Hypertension, Heart Disease, Ever Married, Work Type, Residence Type, Average Glucose Level, BMI, Smoking Status. (List the exact features your model uses from the prediction form).</li>
+                    <li>**Output:** The model calculates a probability score, which is then translated into a risk assessment (e.g., Low, Medium, High, or a percentage likelihood of stroke).</li>
+                </ul>
+
+                <h3>Data & Training</h3>
+                <p>The model was trained on a comprehensive dataset comprising medical records (anonymized and aggregated) from various sources. Rigorous data cleaning, preprocessing, and feature engineering were performed to ensure data quality and model robustness.</p>
+                <ul>
+                    <li>**Data Anonymization:** All personal identifiers were removed to protect individual privacy and comply with data protection regulations.</li>
+                    <li>**Dataset Size & Diversity:** The model was trained on a substantial and diverse dataset to ensure it learns from a wide range of patient profiles and stroke indicators, minimizing bias where possible.</li>
+                    <li>**Validation:** The model's performance was rigorously validated using standard machine learning metrics (e.g., accuracy, precision, recall, F1-score, ROC AUC) on a separate, unseen test set to ensure its generalization capabilities and predictive power.</li>
+                </ul>
+
+                <h3>Ethical Considerations & Limitations</h3>
+                <p>We are committed to ethical AI practices and transparency. While our tool provides valuable insights, it's crucial to understand its limitations:</p>
+                <ul>
+                    <li>**Informational Only:** StrokeSphere is a risk assessment tool, not a diagnostic one. It cannot replace a professional medical diagnosis or consultation with a qualified healthcare provider.</li>
+                    <li>**Individual Variability:** Human health is incredibly complex, and individual outcomes can vary widely. Our model provides an estimate based on patterns observed in large datasets, but it does not account for all unique biological, genetic, or environmental factors specific to an individual.</li>
+                    <li>**No Guarantee:** A "low risk" prediction does not guarantee stroke prevention, and a "high risk" prediction does not guarantee a stroke will occur. It merely indicates a statistical likelihood based on the provided inputs and the model's training data.</li>
+                    <li>**Data Input Accuracy:** The quality of the prediction is directly dependent on the accuracy and completeness of the data provided by the user. Inaccurate inputs will lead to inaccurate outputs.</li>
+                    <li>**Continuous Improvement:** We are dedicated to continually researching, improving, and updating our model and methodology as new medical research, data, and technological advancements become available.</li>
+                </ul>
+
+                <div class="disclaimer-box">
+                    <p><i class="fas fa-info-circle"></i> **Remember:** StrokeSphere is designed to be a supportive tool for health awareness, not a substitute for professional medical care. Always discuss your health concerns and risk assessments with a doctor.</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 50px;">
+                    <a href="prediction.html" class="btn primary-btn">Try the Prediction Tool</a>
+                    <a href="contact.html" class="btn secondary-btn">Contact Us for More Details</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2025 StrokeSphere. All rights reserved.</p>
+            <nav class="footer-nav">
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+</body>
+</html>
